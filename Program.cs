@@ -10,30 +10,66 @@ class Program
     {
         Console.WriteLine("1. feladat");
         Console.Write("Adja meg az aktivitását: ");
-        string activity = Console.ReadLine();
+        string aktivitás = Console.ReadLine();
 
-        int totalDistance = 0;
+        int megtettTavolsag = 0;
 
-        foreach (char c in activity)
+        bool voltUszas = false;
+        bool voltGyaloglas = false;
+        bool voltFutas = false;
+        bool voltKerekparozas = false;
+
+        foreach (char betu in aktivitás)
         {
-            switch (c)
+            switch (betu)
             {
                 case 'U':
-                    totalDistance += 1;
+                    megtettTavolsag += 1;
+                    voltUszas = true;
                     break;
                 case 'G':
-                    totalDistance += 1;
+                    megtettTavolsag += 1;
+                    voltGyaloglas = true;
                     break;
                 case 'F':
-                    totalDistance += 2;
+                    megtettTavolsag += 2;
+                    voltFutas = true;
                     break;
                 case 'K':
-                    totalDistance += 10;
+                    megtettTavolsag += 10;
+                    voltKerekparozas = true;
                     break;
             }
         }
 
         Console.WriteLine("2. feladat");
-        Console.WriteLine($"Az elért távolság: {totalDistance} km.");
+        Console.WriteLine($"Az elért távolság: {megtettTavolsag} km.");
+
+        Console.WriteLine("3. feladat");
+
+        int jutalom = 0;
+
+        if (voltUszas && voltGyaloglas && voltFutas && voltKerekparozas)
+        {
+            jutalom = 10;
+            Console.WriteLine("Bravó! Jutalma még 10 km.");
+        }
+        else
+        {
+            Console.WriteLine("Nem jár jutalom.");
+        }
+
+        Console.WriteLine("4. feladat");
+
+        int vegsoEredmeny = megtettTavolsag + jutalom;
+
+        if (vegsoEredmeny >= 40)
+        {
+            Console.WriteLine($"Eredménye: {vegsoEredmeny} km. Gratulálok, kihívás teljesítve!");
+        }
+        else
+        {
+            Console.WriteLine($"Eredménye: {vegsoEredmeny} km. Legközelebb sikerül!");
+        }
     }
 }
