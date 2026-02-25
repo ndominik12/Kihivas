@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Kihivas
+ class Program
 {
-    internal class Program
+    static void Main()
     {
-        static void Main(string[] args)
-        {
-        }
+        Console.WriteLine("1. feladat");
+        Console.Write("Adja meg az aktivitását: ");
+
+        string activity = Console.ReadLine();
     }
 }
